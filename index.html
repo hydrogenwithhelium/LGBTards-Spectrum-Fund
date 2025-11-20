@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectrum Fund Scholarship - Coming Soon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. Global & Utility Styles --- */
+        :root {
+            --color-primary: #8E2DE2; /* Deep Violet/Purple */
+            --color-accent: #FFD700; /* Gold Accent (Indian Aesthetic) */
+            --color-text-light: #F8F8FF; /* Off-White */
+            --color-text-dark: #333;
+            --color-bg-dark: #121212;
+            --border-radius: 12px;
+            --transition-speed: 0.6s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-light);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-accent);
+        }
+
+        section {
+            padding: 80px 5%;
+            position: relative;
+            overflow: hidden; /* For scroll effects */
+        }
+
+        /* --- 2. Header & Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(18, 18, 18, 0.9); /* Slightly transparent for depth */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-text-light);
+        }
+
+        /* --- 3. Hero Section (Dynamic Background) --- */
+        #hero-banner {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 100px;
+            
+            /* --- Indian + LGBT Dynamic Gradient --- */
+            /* Blending deep jewel tones (Ruby, Saffron, Emerald) with Pride colors */
+            background: linear-gradient(135deg, #FF6F61, #FFD700, #3CB371, #8A2BE2, #FF1493);
+            background-size: 400% 400%;
+            animation: colorShift 20s ease infinite;
+        }
+
+        @keyframes colorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #hero-banner h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            margin-bottom: 10px;
+        }
+
+        #hero-banner p {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            opacity: 0.85;
+            margin-bottom: 40px;
+        }
+
+        .coming-soon-tag {
+            background-color: var(--color-accent);
+            color: var(--color-bg-dark);
+            font-weight: 700;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        /* --- 4. Content Sections (Scroll Animation Ready) --- */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05); /* Frosted Glass Effect */
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: transform var(--transition-speed);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-accent);
+        }
+
+        /* --- Testimonial Section --- */
+        #testimonial {
+            background: var(--color-primary);
+            text-align: center;
+            padding: 60px 5%;
+        }
+
+        blockquote {
+            font-style: italic;
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            color: var(--color-text-light);
+            border-left: 5px solid var(--color-accent);
+            padding-left: 20px;
+        }
+
+        /* --- 5. Scroll Reveal Animation Classes --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity var(--transition-speed) ease-out, 
+                        transform var(--transition-speed) ease-out;
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Add staggered delay for a smoother flow */
+        .card:nth-child(1) { transition-delay: 0.0s; }
+        .card:nth-child(2) { transition-delay: 0.1s; }
+        .card:nth-child(3) { transition-delay: 0.2s; }
+
+        /* --- 6. Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 5%;
+            font-size: 0.85rem;
+            background-color: #0d0d0d;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- 7. Responsive Adjustments (Mobile Optimization) --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+            #hero-banner h1 {
+                font-size: 2.8rem;
+            }
+            .coming-soon-tag {
+                font-size: 1rem;
+            }
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">SPECTRUM FUND</div>
+        <nav>
+            <a href="#program-overview">Program</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero-banner">
+            <h1 class="scroll-reveal">Ignite Your Future: The Spectrum Fund Scholarship</h1>
+            <p class="scroll-reveal" style="transition-delay: 0.2s;">Empowering LGBTQ+ students one month at a time.</p>
+            <div class="coming-soon-tag scroll-reveal" style="transition-delay: 0.4s;">Coming Soon</div>
+        </section>
+
+        <section id="program-overview" class="content-container">
+            <h2 class="scroll-reveal" style="text-align: center;">Why This Fund Matters</h2>
+            <div class="card-grid">
+                <div class="card scroll-reveal">
+                    <h3>Financial Freedom</h3>
+                    <p>Direct monthly little amount designed to cover pens, notebooks, and freewill expenses.</p>
+                    </div>
+                <div class="card scroll-reveal">
+                    <h3>Visibility & Support</h3>
+                    <p>A community-driven initiative built specifically to uplift queer and trans students in India.</p>
+                </div>
+                <div class="card scroll-reveal">
+                    <h3>Mentorship Network</h3>
+                    <p>Access to established professionals within the Indian and global LGBT community for guidance.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonial">
+            <blockquote class="scroll-reveal">
+                "The Spectrum Fund is a beacon of hope, lighting the way for a generation to live little part in hustle without fear." 
+                <br>— **Disastrous Thunder**
+                </blockquote>
+        </section>
+        
+        <section id="application-steps" class="content-container">
+            <h2 class="scroll-reveal" style="text-align: center;">What's Next?</h2>
+            <div class="card-grid">
+                <div class="card scroll-reveal">
+                    <span style="color: var(--color-accent); font-size: 2rem;">1.</span>
+                    <h3>Finalizing Guidelines</h3>
+                    <p>We are currently establishing our eligibility criteria and grant structure.</p>
+                </div>
+                <div class="card scroll-reveal">
+                    <span style="color: var(--color-accent); font-size: 2rem;">2.</span>
+                    <h3>Subscribe for Updates</h3>
+                    <p>Be the first to know! Sign up below to receive an email alert when the application opens.</p>
+                </div>
+                <div class="card scroll-reveal">
+                    <span style="color: var(--color-accent); font-size: 2rem;">3.</span>
+                    <h3>Launch</h3>
+                    <p>Targeting a **Q2 2026** launch for our inaugural monthly cycle.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 LGBT Spectrum Fund. | Empowering Futures.
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            // Target all elements with the 'scroll-reveal' class
+            document.querySelectorAll('.scroll-reveal').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html> 
